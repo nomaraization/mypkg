@@ -15,7 +15,7 @@ def main():
     req.name = "nomaraization"              #変更: 依頼に名前を入れる
     future = client.call_async(req)   #変更: 依頼を送る（返事は待たずに次へ進む）
 
-while rclpy.ok():
+    while rclpy.ok():
         rclpy.spin_once(node)   #通信の処理を1回だけ行う
         if future.done():       #返事が届いていたら
             try:
